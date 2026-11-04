@@ -58,7 +58,8 @@
   (título, descrição, tags e texto em inglês; `revisado: false` mostra o aviso de
   tradução por IA sem revisão do autor) e declara `hreflang`; sem o arquivo, é a
   cópia com a interface em inglês, o texto em português e um aviso, sem
-  `hreflang`. Só "Olá, mundo" tem tradução, e ainda não foi revisada. A página
+  `hreflang`. Têm tradução "Olá, mundo" e o relato sobre trabalhar com várias
+  IAs sendo júnior (2026-11-04); nenhuma foi revisada. A página
   de uma tag não tem par exato (o nome da tag muda de idioma): o seletor leva ao
   índice de tags do outro idioma (`paginaEquivalente` guarda a regra dos
   endereços). A pergunta da primeira visita grava a escolha e o seletor PT | EN
@@ -3474,3 +3475,25 @@ diante da tela com os projetos e gatinho com o coração. Sem tradução:
 `/en/posts/<post>/` é a cópia com a interface em inglês e o aviso, sem
 `hreflang`, como manda o `AGENTS.md`; o build imprime `was not found` do
 `getEntry` das traduções, esperado.
+
+[2026-11-04] **Tradução do relato sobre várias IAs para o inglês.** O dono
+esqueceu de passar o post para o inglês e pediu depois da publicação. A tradução
+está em `src/content/traducoes/en/<mesmo nome do post>.md` e nasceu com
+`revisado: false`, então a página mostra o aviso de tradução por IA sem revisão.
+
+Como foi feita: um script aplicou 131 trocas de texto sobre o arquivo em
+português, para a estrutura do HTML das demonstrações ficar idêntica nos dois
+idiomas (só mudam o texto, os `aria-label` e o alt das imagens). Fiel ao texto,
+sem "melhorar": o tom solto e as frases longas do dono foram mantidos. Convenções
+no inglês: datas dos cartões como "Mar 11, 2026" (o `datetime` continua ISO),
+moeda das demonstrações como "US$ 0.38" e "1,240 files", nomes de projetos,
+repositórios e comandos intactos, tags `AI`, `Career`, `Software Development`
+(a página de cada tag em inglês saiu sozinha). Os links para os repositórios
+continuam em todas as menções.
+
+Ressalva: as imagens são as mesmas das duas versões, e o texto que está
+**dentro** delas continua em português (as janelas da tela do gatinho de costas,
+os papéis, "e se...?" e "logo abaixo"); o alt, em inglês, avisa disso. Versões
+das duas imagens com o texto em inglês ficaram para depois, se o dono quiser.
+`npm run check` (0 erros) e `npm run build` (21 páginas) passam; no HTML gerado,
+`/en/posts/<post>/` está em inglês com `hreflang` e o aviso de revisão.
