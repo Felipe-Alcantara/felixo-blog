@@ -11,7 +11,7 @@
 
 ## 📊 ESTADO ATUAL (RESUMO VIVO)
 
-Última atualização: [2026-10-29]
+Última atualização: [2026-11-04]
 
 - **Fase**: v1 entregue e em evolução. Blog estático funcionando ponta a ponta —
   home, post, tags, sobre, RSS, sitemap, 404, comentários, contagem de acessos,
@@ -48,6 +48,9 @@
     "Pausar animações" do rodapé (`data-animacoes="pausadas"` no `<html>`, escolha
     no `localStorage`) e o atributo devolvido antes da primeira pintura.
   - `PaginaInicial.astro`: o filtro da barra de pesquisa de posts.
+  - `FluxogramaDoPost.astro` (ligado no `PostLayout`): quando um post tem o
+    fluxograma `.demo-fluxo`, o botão "executar" faz a janela dele rolar sozinha
+    seguindo a informação (2026-11-04); sem o fluxograma na página, não faz nada.
 - **Dois idiomas** (2026-09-30): português na raiz, inglês em `/en/`. Texto de
   interface em `TEXTOS` de `src/config/idiomas.ts`. Existem em inglês a home, as
   tags, o Sobre (`/en/about/`) e uma página de cada post (2026-10-26):
@@ -3411,3 +3414,63 @@ clique volta a `false`, 0 px e `hidden`. `/en/` tem o nome clicável em
 Não medido: Firefox, Safari, celular e leitor de tela. Sem JavaScript, a
 apresentação fica escondida. A única dica de que o nome é clicável é o brilho, o
 sublinhado e o cursor.
+
+[2026-11-04] **Demonstrações animadas nos posts e fluxograma que rola.** O dono
+pediu, para o post sobre trabalhar com várias IAs sendo júnior, um quadro
+interativo com os cinco projetos (abas), uma demonstração prática de cada um
+para leigos e, no fim, um fluxograma horizontal com a informação passando por
+todos eles.
+
+Como ficou: HTML cru dentro do `.md` e CSS em `src/styles/global.css`, sem
+JavaScript, no modelo da demonstração do "Olá, mundo". Uma caixa escondida
+(`input[type=checkbox]`) liga a sequência e um `label` é o botão
+"executar"/"reiniciar". Os passos entram por `transition` com atraso de `--n`
+vezes `--tempo` (0,55 s; 1 s no fluxograma). O quadro (`.tela-projetos*`) usa
+rádios escondidos para as abas e uma caixa para "mais detalhes"; cada aba tem a
+sua demonstração (`.demo-projeto*`). Nada se repete sozinho, então as listas de
+"reduzir movimento" e "Pausar animações" só precisam de `transition: none`, e o
+resultado final aparece de uma vez. Detalhe que custou tempo: a transição só roda
+se o painel já estiver visível quando a caixa é marcada; marcar a aba e a caixa
+no mesmo instante mostra o final sem animar.
+
+O fluxograma (`.demo-fluxo*`) é uma faixa larga numa grade de 11 colunas, dentro
+de uma janela com `overflow-x: auto` (barra de rolagem de verdade) e um pacote
+por ligação que corre pelo fio. Para a janela acompanhar o pedido foi preciso
+JavaScript, a única exceção: `FluxogramaDoPost.astro` rola a janela com
+`requestAnimationFrame` nos instantes lidos do `--n` de cada nó. Roda, toque,
+tecla ou clique na barra interrompem o acompanhamento; com "reduzir movimento"
+ou animações pausadas ele nem começa e a janela rola à mão.
+
+Lições: (1) no `astro dev`, `/_image` sai com `cache-control: max-age=31536000` e
+a URL não muda quando o arquivo muda; ao trocar uma imagem de post, dê um nome
+novo ao arquivo, senão o navegador do dono mostra a versão antiga. (2) Filtro
+SVG sem `filterUnits="userSpaceOnUse"` recorta traço reto (caixa de largura ou
+altura zero). (3) Não havia arte-base do gatinho de costas: a silhueta
+vetorizada do PNG ficou sem graça, e o desenho final é vetor feito à mão,
+simétrico.
+
+Medido: `npm run check` (0 erros, Prettier limpo) e `npm run build` (21
+páginas) passam. No Chrome sem janela, em 1000 e 390 px, foram vistas as quatro
+abas, as cinco demonstrações em andamento e no fim, o fluxograma em vários
+instantes e a página sem rolagem horizontal. Não medido: Firefox, Safari,
+celular de verdade e leitor de tela; o texto das janelas na imagem do gatinho de
+costas fica miúdo no celular.
+
+[2026-11-04] **Repositório citado vira link.** Regra nova no `AGENTS.md`, a
+pedido do dono: em qualquer lugar do site (post, apresentação, tradução,
+interface), toda menção ao nome de um repositório público dele leva ao
+repositório no GitHub, em cada menção e não só no título. Repositório privado
+não leva link (daria 404).
+
+[2026-11-04] **Post "Como foi trabalhar com diversas IAs intensamente no
+desenvolvimento de software sendo um júnior" publicado.** Sai do rascunho:
+`publicadoEm` passa a ser o dia da publicação (era 2026-10-28, a data da pauta; o
+RSS e o e-mail de novos posts podem ignorar um item com data antiga). O texto é
+do dono, com ortografia e pontuação corrigidas a pedido dele; as frases de "mais
+detalhes" de cada projeto, as legendas das demonstrações e o texto alternativo
+das imagens foram escritos por IA a partir dos READMEs. As ilustrações são WebP
+com o SVG editável ao lado: gatinho confuso entre as IAs, gatinho de costas
+diante da tela com os projetos e gatinho com o coração. Sem tradução:
+`/en/posts/<post>/` é a cópia com a interface em inglês e o aviso, sem
+`hreflang`, como manda o `AGENTS.md`; o build imprime `was not found` do
+`getEntry` das traduções, esperado.
