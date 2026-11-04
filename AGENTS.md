@@ -25,6 +25,12 @@ histórico de decisões.
   [`LINGUAGEM-NATURAL.md`](LINGUAGEM-NATURAL.md): a IA corrige e pergunta, não
   reescreve com palavras "mais bonitas" nem inventa o que ele não disse.
   **Travessão (—) nunca** aparece em texto dele (post, apresentação, tradução).
+- **Repositório citado vira link** (pedido do dono, 2026-11-04): em qualquer
+  lugar do site (post, apresentação, tradução, interface), toda vez que o nome de
+  um repositório do dono aparece, ele leva ao repositório no GitHub
+  (`https://github.com/Felipe-Alcantara/<nome>`), em cada menção e não só no
+  título. Só repositório público: um privado daria 404, então não se cita com
+  link.
 
 ## Onde mexer
 

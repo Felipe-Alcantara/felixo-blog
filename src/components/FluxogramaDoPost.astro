@@ -1,0 +1,98 @@
+---
+/**
+ * Fluxograma animado dos posts (`.demo-fluxo`, ver `global.css`): ao apertar
+ * "executar", a janela rola sozinha acompanhando o pedido, nó a nó. A barra de
+ * rolagem continua valendo: pegar a barra, usar a roda, o dedo ou o teclado
+ * para o acompanhamento, e a pessoa revê o caminho já feito no tempo dela.
+ *
+ * Os tempos vêm do próprio HTML: o `--n` de cada nó é o segundo em que o
+ * pedido chega nele, e `VIAGEM` é o `--viagem` do CSS. Sem JavaScript, com
+ * "reduzir movimento" ou com as animações pausadas nada rola sozinho: o
+ * desenho aparece aceso e a janela rola à mão.
+ *
+ * Não renderiza nada: só liga o comportamento. Vive no layout dos posts e não
+ * faz nada nas páginas sem fluxograma.
+ */
+---
+
+<script>
+  const VIAGEM = 1.4; // segundos; igual a `--viagem` em global.css
+
+  const semMovimento = () =>
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.dataset.animacoes === 'pausadas';
+
+  document.querySelectorAll<HTMLElement>('.demo-fluxo').forEach((janela) => {
+    const estado = janela
+      .closest('.demo-projeto')
+      ?.querySelector<HTMLInputElement>('.demo-projeto__estado');
+    if (!estado) return;
+
+    let temporizadores: number[] = [];
+    let quadro = 0;
+
+    const parar = () => {
+      temporizadores.forEach(clearTimeout);
+      temporizadores = [];
+      cancelAnimationFrame(quadro);
+    };
+
+    const rolarPara = (alvo: number, duracao: number) => {
+      cancelAnimationFrame(quadro);
+      const de = janela.scrollLeft;
+      const inicio = performance.now();
+      const passo = (agora: number) => {
+        const t = Math.min((agora - inicio) / duracao, 1);
+        const suave = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+        janela.scrollLeft = de + (alvo - de) * suave;
+        if (t < 1) quadro = requestAnimationFrame(passo);
+      };
+      quadro = requestAnimationFrame(passo);
+    };
+
+    // Posição de rolagem que deixa o nó no meio da janela.
+    const centrar = (no: HTMLElement) => {
+      const caixa = no.getBoundingClientRect();
+      const base = janela.getBoundingClientRect();
+      const meio = caixa.left - base.left + janela.scrollLeft + caixa.width / 2;
+      const maximo = janela.scrollWidth - janela.clientWidth;
+      return Math.max(0, Math.min(meio - janela.clientWidth / 2, maximo));
+    };
+
+    // Um alvo por instante de chegada; se vários nós chegam juntos, vale o mais à direita.
+    const etapas = () => {
+      const porInstante = new Map<number, HTMLElement>();
+      janela.querySelectorAll<HTMLElement>('.demo-fluxo__no').forEach((no) => {
+        const n = parseFloat(no.style.getPropertyValue('--n'));
+        if (!(n > 0)) return;
+        const atual = porInstante.get(n);
+        if (
+          !atual ||
+          no.getBoundingClientRect().left > atual.getBoundingClientRect().left
+        ) {
+          porInstante.set(n, no);
+        }
+      });
+      return [...porInstante].sort((a, b) => a[0] - b[0]);
+    };
+
+    estado.addEventListener('change', () => {
+      parar();
+      janela.scrollLeft = 0;
+      if (!estado.checked || semMovimento()) return;
+      for (const [n, no] of etapas()) {
+        temporizadores.push(
+          window.setTimeout(
+            () => rolarPara(centrar(no), VIAGEM * 1000),
+            Math.max(0, n - VIAGEM) * 1000,
+          ),
+        );
+      }
+    });
+
+    // Quem pega a barra, a roda, o dedo ou o teclado assume o controle.
+    for (const evento of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      janela.addEventListener(evento, parar, { passive: true });
+    }
+  });
+</script>

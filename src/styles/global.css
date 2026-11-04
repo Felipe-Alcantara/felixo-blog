@@ -554,6 +554,1110 @@
     0 0 34px rgb(168 85 247 / 0.28);
 }
 
+/* Quadro de projetos: uma janela com abas, uma descrição por vez. Sem
+   JavaScript: botões de rádio escondidos (`.tela-projetos__radio`, o primeiro
+   `checked`) e `label` como aba; o rádio marcado mostra o painel de mesma
+   posição. As setas do teclado trocam de aba, como em qualquer grupo de rádio.
+   HTML no post: `div.tela-projetos` > barra, 4 rádios, `__abas`, `__paineis`. */
+.tela-projetos {
+  border: 1px solid rgb(192 132 252 / 0.18);
+  border-radius: 1.5rem;
+  padding: clamp(0.875rem, 3.2vw, 1.25rem);
+  background:
+    radial-gradient(ellipse at 84% 8%, rgb(168 85 247 / 0.13), transparent 40%),
+    linear-gradient(145deg, rgb(12 8 23 / 0.98), rgb(18 12 32 / 0.98));
+  box-shadow:
+    0 0 0 1px rgb(168 85 247 / 0.06),
+    0 14px 42px rgb(0 0 0 / 0.25);
+}
+
+.tela-projetos__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  color: rgb(161 161 170);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.tela-projetos__ponto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: rgb(192 132 252 / 0.45);
+}
+
+.tela-projetos__ponto:last-of-type {
+  margin-right: 0.35rem;
+}
+
+/* Frase do autor na barra, à direita; no celular desce para a linha de baixo. */
+.tela-projetos__legenda {
+  margin-left: auto;
+  color: rgb(212 212 216);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: normal;
+}
+
+.tela-projetos__radio,
+.tela-projetos__mais {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tela-projetos__abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tela-projetos__aba {
+  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(192 132 252 / 0.16);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.03);
+  color: rgb(161 161 170);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.tela-projetos__aba:hover {
+  color: #fff;
+  border-color: rgb(192 132 252 / 0.4);
+}
+
+.tela-projetos__radio:nth-of-type(1):checked
+  ~ .tela-projetos__abas
+  .tela-projetos__aba:nth-child(1),
+.tela-projetos__radio:nth-of-type(2):checked
+  ~ .tela-projetos__abas
+  .tela-projetos__aba:nth-child(2),
+.tela-projetos__radio:nth-of-type(3):checked
+  ~ .tela-projetos__abas
+  .tela-projetos__aba:nth-child(3),
+.tela-projetos__radio:nth-of-type(4):checked
+  ~ .tela-projetos__abas
+  .tela-projetos__aba:nth-child(4) {
+  color: #fff;
+  border-color: rgb(192 132 252 / 0.55);
+  background: rgb(168 85 247 / 0.2);
+  box-shadow: 0 0 18px rgb(168 85 247 / 0.2);
+}
+
+.tela-projetos__radio:nth-of-type(1):focus-visible
+  ~ .tela-projetos__abas
+  .tela-projetos__aba:nth-child(1),
+.tela-projetos__radio:nth-of-type(2):focus-visible
+  ~ .tela-projetos__abas
+  .tela-projetos__aba:nth-child(2),
+.tela-projetos__radio:nth-of-type(3):focus-visible
+  ~ .tela-projetos__abas
+  .tela-projetos__aba:nth-child(3),
+.tela-projetos__radio:nth-of-type(4):focus-visible
+  ~ .tela-projetos__abas
+  .tela-projetos__aba:nth-child(4) {
+  outline: 2px solid #c084fc;
+  outline-offset: 3px;
+}
+
+/* "Mais detalhes": a caixa escondida `.tela-projetos__mais` (depois dos rádios)
+   mostra o texto longo de cada painel e troca o rótulo do botão. */
+.tela-projetos__botao {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(192 132 252 / 0.35);
+  border-radius: 999px;
+  color: #c084fc;
+  font-size: 0.82rem;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.tela-projetos__botao:hover {
+  color: #fff;
+  background: rgb(168 85 247 / 0.15);
+}
+
+.tela-projetos__botao-menos,
+.tela-projetos__mais:checked ~ .tela-projetos__abas .tela-projetos__botao-mais {
+  display: none;
+}
+
+.tela-projetos__mais:checked ~ .tela-projetos__abas .tela-projetos__botao-menos {
+  display: inline;
+}
+
+.tela-projetos__mais:focus-visible ~ .tela-projetos__abas .tela-projetos__botao {
+  outline: 2px solid #c084fc;
+  outline-offset: 3px;
+}
+
+.tela-projetos__detalhes {
+  display: none;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgb(255 255 255 / 0.14);
+}
+
+.tela-projetos__mais:checked ~ .tela-projetos__paineis .tela-projetos__detalhes {
+  display: block;
+}
+
+.conteudo-post .tela-projetos__detalhes p {
+  color: rgb(212 212 216);
+  font-size: 0.93rem;
+  line-height: 1.75;
+}
+.conteudo-post .tela-projetos__detalhes p + p {
+  margin-top: 0.6rem;
+}
+.conteudo-post .tela-projetos__painel {
+  display: none;
+  margin-top: 0.9rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid rgb(192 132 252 / 0.16);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.03);
+}
+
+.tela-projetos__radio:nth-of-type(1):checked
+  ~ .tela-projetos__paineis
+  .tela-projetos__painel:nth-child(1),
+.tela-projetos__radio:nth-of-type(2):checked
+  ~ .tela-projetos__paineis
+  .tela-projetos__painel:nth-child(2),
+.tela-projetos__radio:nth-of-type(3):checked
+  ~ .tela-projetos__paineis
+  .tela-projetos__painel:nth-child(3),
+.tela-projetos__radio:nth-of-type(4):checked
+  ~ .tela-projetos__paineis
+  .tela-projetos__painel:nth-child(4) {
+  display: block;
+  animation: tela-projetos-entrar 0.25s ease;
+}
+
+@keyframes tela-projetos-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.conteudo-post .tela-projetos__nome {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.conteudo-post .tela-projetos__nome a {
+  color: rgb(250 250 250);
+}
+
+.conteudo-post .tela-projetos__nome a:hover {
+  color: #e9d5ff;
+}
+
+.tela-projetos__data {
+  margin-left: 0.5rem;
+  color: rgb(161 161 170);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.conteudo-post .tela-projetos__texto {
+  margin-top: 0.6rem;
+  color: rgb(212 212 216);
+  line-height: 1.7;
+}
+
+/* Painel com dois projetos: um filete separa o segundo. */
+.conteudo-post .tela-projetos__nome ~ .tela-projetos__nome {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.07);
+}
+
+/* Demonstração animada de cada projeto, dentro do quadro: uma caixa escondida
+   (`.demo-projeto__estado`) liga a sequência, como na do "Olá, mundo". Cada
+   `.demo-projeto__passo` entra na vez de `--n` (vezes `--tempo`). Só transições,
+   nada se repete sozinho; com "reduzir movimento" ou "Pausar animações" o
+   resultado aparece de uma vez (listas no fim do arquivo). */
+.demo-projeto {
+  --tempo: 0.55s;
+
+  margin-top: 1rem;
+  padding: 0.85rem 1rem 1rem;
+  border: 1px solid rgb(192 132 252 / 0.16);
+  border-radius: 0.9rem;
+  background: rgb(8 12 19 / 0.55);
+}
+
+.demo-projeto__estado {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.demo-projeto__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.demo-projeto__titulo {
+  color: rgb(161 161 170);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.demo-projeto__executar {
+  display: inline-flex;
+  min-width: 5.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgb(192 132 252 / 0.36);
+  border-radius: 999px;
+  background: rgb(168 85 247 / 0.1);
+  color: #eadbfa;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.demo-projeto__executar:hover {
+  background: rgb(168 85 247 / 0.2);
+}
+
+.demo-projeto__icone-executar,
+.demo-projeto__icone-reiniciar {
+  color: #d9a7ff;
+  font-size: 0.6rem;
+}
+
+.demo-projeto__icone-reiniciar,
+.demo-projeto__rotulo-reiniciar {
+  display: none;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__topo .demo-projeto__icone-executar,
+.demo-projeto__estado:checked ~ .demo-projeto__topo .demo-projeto__rotulo-executar {
+  display: none;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__topo .demo-projeto__icone-reiniciar,
+.demo-projeto__estado:checked ~ .demo-projeto__topo .demo-projeto__rotulo-reiniciar {
+  display: inline;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__topo .demo-projeto__executar {
+  border-color: rgb(192 132 252 / 0.58);
+  background: rgb(168 85 247 / 0.2);
+}
+
+.demo-projeto__estado:focus-visible ~ .demo-projeto__topo .demo-projeto__executar {
+  outline: 2px solid #c084fc;
+  outline-offset: 3px;
+}
+
+/* Entrada em sequência: escondido até a vez do passo, depois sobe e aparece. */
+.demo-projeto__passo {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.3rem);
+  transition-property: opacity, transform, visibility;
+  transition-duration: 0.4s, 0.4s, 0s;
+  transition-timing-function: ease-out, ease-out, linear;
+  transition-delay: 0s, 0s, 0.4s;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-projeto__passo {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay:
+    calc(var(--n, 0) * var(--tempo)), calc(var(--n, 0) * var(--tempo)), 0s;
+}
+
+/* O contrário: some na vez do passo (ex.: "pasta vazia"). */
+.demo-projeto__some {
+  transition:
+    opacity 0.3s ease-out,
+    visibility 0s;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-projeto__some {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease-out calc(var(--n, 0) * var(--tempo)),
+    visibility 0s linear calc(var(--n, 0) * var(--tempo) + 0.3s);
+}
+
+/* Texto digitado letra a letra: `--c` é o número de letras (fonte mono). */
+.demo-projeto__digita {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  transition: max-width 0.2s ease-out;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-projeto__digita {
+  max-width: calc(var(--c) * 1ch);
+  transition: max-width calc(var(--c) * 0.07s) steps(var(--c), end)
+    calc(var(--n, 0) * var(--tempo));
+}
+
+/* Barra que enche: `--alvo` (0 a 1) é até onde, `--dur` quanto demora. */
+.demo-projeto__trilho {
+  display: block;
+  height: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.07);
+}
+
+.demo-projeto__enchimento {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a855f7, #c084fc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease-out;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-projeto__enchimento {
+  transform: scaleX(var(--alvo, 1));
+  transition: transform var(--dur, 1s) ease-in-out calc(var(--n, 0) * var(--tempo));
+}
+
+.demo-projeto__resumo {
+  margin-top: 0.8rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid #c084fc;
+  color: #eadbfa;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.demo-projeto__terminal {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgb(81 124 150 / 0.24);
+  border-radius: 0.7rem;
+  background: linear-gradient(145deg, rgb(2 25 39 / 0.98), rgb(4 17 29 / 0.98));
+  color: #d8e6ee;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.demo-projeto__prompt {
+  color: #72d9a1;
+}
+
+.demo-projeto__terminal-barra,
+.demo-projeto__linha-term {
+  display: block;
+}
+
+.demo-projeto__terminal-barra {
+  margin-bottom: 0.3rem;
+  color: rgb(148 163 184);
+  font-size: 0.68rem;
+}
+
+/* Cartões em caixa escura: pasta, menu, agentes, tabela. */
+.demo-projeto__pasta,
+.demo-projeto__janela,
+.demo-projeto__bloco {
+  border: 1px solid rgb(113 128 150 / 0.19);
+  border-radius: 0.7rem;
+  background: rgb(13 18 27 / 0.88);
+}
+
+.demo-projeto__pasta {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.demo-projeto__pasta-nome {
+  color: #e5bd7a;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.demo-projeto__pasta-nome .demo-projeto__some {
+  margin-left: 0.4rem;
+  color: rgb(161 161 170);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+}
+
+.demo-projeto__arquivo {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  margin-top: 0.4rem;
+  padding-left: 0.9rem;
+  font-size: 0.8rem;
+}
+
+.demo-projeto__arquivo-nome {
+  color: #e9e6ef;
+  font-family: var(--font-mono);
+}
+
+.demo-projeto__arquivo-desc {
+  color: rgb(161 161 170);
+  font-size: 0.78rem;
+}
+
+/* Blocos de tarefa, como no canvas do AI-Core: cada um com sua IA, o tipo de
+   tarefa, uma barra e, no fim, o resultado e o custo. Os logotipos vêm de um
+   `<symbol>` por IA, definido uma vez em `.demo-projeto__sprite`. */
+.demo-projeto__sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.demo-projeto__blocos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.demo-projeto__bloco {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem 0.65rem;
+}
+
+.demo-projeto__bloco-topo,
+.demo-projeto__bloco-fim {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.demo-projeto__ia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #e9e6ef;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.demo-projeto__logo {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  fill: currentColor;
+}
+
+.demo-projeto__bloco-titulo {
+  color: #f4f0fa;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.demo-projeto__bloco-resultado {
+  color: #72d9a1;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.demo-projeto__custo {
+  color: #e9e6ef;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.demo-projeto__duas-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 0.75rem;
+}
+
+/* Conversa dentro do terminal: quem pede, a IA, os passos e o custo no fim. */
+.demo-projeto__linha-term + .demo-projeto__linha-term {
+  margin-top: 0.4rem;
+}
+
+.demo-projeto__linha-term--voce {
+  color: #fff;
+}
+
+.demo-projeto__linha-term--voce::before {
+  color: rgb(148 163 184);
+  content: '> ';
+}
+
+.demo-projeto__linha-term--ia::before {
+  color: #c084fc;
+  content: '● ';
+}
+
+.demo-projeto__linha-term--passo {
+  padding-left: 1rem;
+  color: rgb(148 163 184);
+  font-size: 0.72rem;
+}
+
+.demo-projeto__linha-term--passo::before {
+  content: '⎿ ';
+}
+
+.demo-projeto__linha-term + .demo-projeto__linha-term--custo {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgb(255 255 255 / 0.14);
+  color: #72d9a1;
+}
+
+/* Saldo da conta e lista de modelos que rola sozinha até o escolhido. As
+   linhas têm altura fixa (1,75rem); `--rolar` é quanto a lista sobe. */
+.demo-projeto__saldo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgb(114 217 161 / 0.3);
+  border-radius: 0.7rem;
+  background: rgb(114 217 161 / 0.07);
+  color: #d5f5e3;
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+.demo-projeto__saldo-valor {
+  display: inline-grid;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.demo-projeto__saldo-valor > span {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+.demo-projeto__janela {
+  height: 10.5rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.demo-projeto__rolagem {
+  transition: transform 0.2s ease-out;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-projeto__rolagem {
+  transform: translateY(calc(var(--rolar) * -1));
+  transition: transform 2.6s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.demo-projeto__modelo {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.75rem;
+  padding: 0 0.7rem;
+  border-top: 1px solid rgb(255 255 255 / 0.05);
+  font-size: 0.76rem;
+  transition: background-color 0.3s ease-out;
+}
+
+.demo-projeto__modelo:first-child {
+  border-top: 0;
+}
+
+.demo-projeto__modelo-empresa {
+  overflow: hidden;
+  color: rgb(161 161 170);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-projeto__modelo-nome {
+  overflow: hidden;
+  color: #e9e6ef;
+  font-family: var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-projeto__modelo-preco {
+  color: rgb(212 212 216);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.demo-projeto__legenda-lista {
+  margin-top: 0.4rem;
+  color: rgb(161 161 170);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-projeto__escolhida {
+  background: rgb(168 85 247 / 0.28);
+  transition-delay: calc(var(--n, 0) * var(--tempo));
+}
+
+.demo-projeto__estado:checked
+  ~ .demo-projeto__palco
+  .demo-projeto__escolhida
+  :is(.demo-projeto__modelo-nome, .demo-projeto__modelo-preco) {
+  color: #fff;
+}
+
+.demo-projeto__grafico {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.demo-projeto__linha-grafico {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.demo-projeto__valor {
+  color: #e9e6ef;
+  text-align: right;
+}
+
+.demo-projeto__total {
+  margin-top: 0.7rem;
+  color: rgb(212 212 216);
+  font-size: 0.85rem;
+}
+
+.demo-projeto__total-valor {
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.demo-projeto__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.demo-projeto__etiqueta {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgb(192 132 252 / 0.4);
+  border-radius: 999px;
+  background: rgb(168 85 247 / 0.16);
+  color: #eadbfa;
+  font-size: 0.74rem;
+}
+
+.demo-projeto__balao {
+  max-width: 88%;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.demo-projeto__balao--voce {
+  margin-left: auto;
+  border-bottom-right-radius: 0.2rem;
+  background: rgb(168 85 247 / 0.22);
+  color: #f5ecff;
+}
+
+.demo-projeto__balao--ia {
+  margin-top: 0.4rem;
+  border-bottom-left-radius: 0.2rem;
+  background: rgb(255 255 255 / 0.07);
+  color: #e9e6ef;
+}
+
+/* Pedido com vários itens: cada linha do balão vira uma "página" que a IA
+   monta ao mesmo tempo que as outras (usa os blocos e as barras acima). */
+.demo-projeto__balao-linha {
+  display: block;
+  padding-left: 0.9rem;
+}
+
+.demo-projeto__balao-linha::before {
+  margin-left: -0.9rem;
+  margin-right: 0.45rem;
+  color: #c084fc;
+  content: '•';
+}
+
+.demo-projeto__balao + .demo-projeto__blocos {
+  margin-top: 0.7rem;
+}
+
+.demo-projeto__pagina-icone {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  border-radius: 0.28rem;
+  background: var(--cor, #c084fc);
+}
+
+.demo-projeto__item-pagina {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgb(228 228 231);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.demo-projeto__caixa {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  border: 1.5px solid rgb(161 161 170);
+  border-radius: 0.2rem;
+}
+
+/* Fluxograma horizontal com todos os repositórios, fora do quadro de abas. É
+   mais largo que a tela: a janela (`.demo-fluxo`) tem barra de rolagem, e ao
+   executar `FluxogramaDoPost.astro` rola ela sozinha acompanhando o pedido (a
+   pessoa pode pegar a barra a qualquer hora e rever o caminho). Parado, o
+   desenho aparece esmaecido; cada nó acende quando o pacote chega (`--n`, em
+   segundos, porque aqui `--tempo` vale 1s; `--viagem` é quanto o pacote leva
+   para correr um fio, e o script usa o mesmo valor). */
+.demo-projeto--solto {
+  --tempo: 1s;
+  --viagem: 1.4s;
+
+  margin-block: 1.5rem;
+  padding: clamp(0.875rem, 3.2vw, 1.25rem);
+  border-color: rgb(192 132 252 / 0.18);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 84% 8%, rgb(168 85 247 / 0.13), transparent 40%),
+    linear-gradient(145deg, rgb(12 8 23 / 0.98), rgb(18 12 32 / 0.98));
+  box-shadow:
+    0 0 0 1px rgb(168 85 247 / 0.06),
+    0 14px 42px rgb(0 0 0 / 0.25);
+}
+
+.demo-fluxo {
+  overflow-x: auto;
+  scrollbar-color: rgb(192 132 252 / 0.55) rgb(255 255 255 / 0.06);
+  scrollbar-width: thin;
+}
+
+.demo-fluxo__faixa {
+  display: grid;
+  width: max-content;
+  padding: 0.6rem 1rem 0.9rem;
+  align-items: center;
+  grid-template-columns: 11rem 5.5rem 11rem 5.5rem 11rem 5.5rem 11rem 5.5rem 11rem 5.5rem 11rem;
+  gap: 1.9rem 0;
+}
+
+.demo-fluxo__no {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.7rem;
+  background: rgb(13 18 27 / 0.88);
+  opacity: 0.4;
+  transition:
+    opacity 0.2s ease-out,
+    border-color 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-fluxo__no {
+  border-color: rgb(192 132 252 / 0.38);
+  box-shadow:
+    0 0 0 1px rgb(192 132 252 / 0.55),
+    0 0 18px rgb(168 85 247 / 0.3);
+  opacity: 1;
+  transition:
+    opacity 0.45s ease-out calc(var(--n, 0) * var(--tempo)),
+    border-color 0.45s ease-out calc(var(--n, 0) * var(--tempo)),
+    box-shadow 0.5s ease-out calc(var(--luz, 0) * var(--tempo));
+}
+
+.demo-fluxo__voce {
+  border-style: dashed;
+  text-align: center;
+}
+
+.demo-fluxo__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+}
+
+.conteudo-post .demo-fluxo__nome {
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.demo-fluxo__data {
+  color: rgb(161 161 170);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.demo-fluxo__papel {
+  color: rgb(212 212 216);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.demo-fluxo__agentes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+
+.demo-fluxo__agente {
+  padding: 0.05rem 0.5rem;
+  border: 1px solid rgb(192 132 252 / 0.3);
+  border-radius: 999px;
+  background: rgb(168 85 247 / 0.16);
+  color: #eadbfa;
+  font-size: 0.64rem;
+}
+
+/* Ligação entre dois nós: um fio com ponta de seta e um "pacote" (a informação,
+   com o nome do que está passando) que corre pelo fio a partir de `--n` e fica
+   na ponta como legenda. `--h` segue para a direita; `--baixo` desce do nó
+   que a contém. Os nós de destino acendem quando o pacote chega. */
+.demo-fluxo__lig {
+  position: relative;
+  align-self: center;
+}
+
+.demo-fluxo__lig--h {
+  height: 1.6rem;
+}
+
+.demo-fluxo__lig--baixo {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 1.9rem;
+}
+
+.demo-fluxo__lig::before,
+.demo-fluxo__lig::after {
+  position: absolute;
+  content: '';
+}
+
+.demo-fluxo__lig::before {
+  background-color: rgb(255 255 255 / 0.16);
+  transition: background-color 0.2s ease-out;
+}
+
+.demo-fluxo__lig::after {
+  border: 0.3rem solid transparent;
+  transition: border-color 0.2s ease-out;
+}
+
+.demo-fluxo__lig--h::before {
+  top: 50%;
+  right: 0.35rem;
+  left: 0;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.demo-fluxo__lig--h::after {
+  top: 50%;
+  right: 0;
+  border-right: 0;
+  border-left: 0.45rem solid rgb(255 255 255 / 0.16);
+  transform: translateY(-50%);
+}
+
+.demo-fluxo__lig--baixo::before {
+  top: 0;
+  bottom: 0.35rem;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+}
+
+.demo-fluxo__lig--baixo::after {
+  bottom: 0;
+  left: 50%;
+  border-top: 0.45rem solid rgb(255 255 255 / 0.16);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+.demo-fluxo__pacote {
+  position: absolute;
+  z-index: 1;
+  padding: 0.05rem 0.6rem;
+  border: 1px solid #c084fc;
+  border-radius: 999px;
+  background-color: #a855f7;
+  color: #fff;
+  font-size: 0.66rem;
+  line-height: 1.35;
+  opacity: 0;
+  white-space: nowrap;
+  transition:
+    opacity 0.2s ease-out,
+    left 0.2s ease-out,
+    top 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+
+.demo-fluxo__lig--h .demo-fluxo__pacote {
+  top: 50%;
+  left: 0;
+  transform: translate(0, -50%);
+}
+
+.demo-fluxo__lig--baixo .demo-fluxo__pacote {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-fluxo__lig::before {
+  background-color: #c084fc;
+  transition: background-color 0.3s ease-out calc(var(--n, 0) * var(--tempo));
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-fluxo__lig--h::after {
+  border-left-color: #c084fc;
+  transition: border-left-color 0.3s ease-out
+    calc(var(--n, 0) * var(--tempo) + var(--viagem) * 0.7);
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-fluxo__lig--baixo::after {
+  border-top-color: #c084fc;
+  transition: border-top-color 0.3s ease-out
+    calc(var(--n, 0) * var(--tempo) + var(--viagem) * 0.7);
+}
+
+.demo-projeto__estado:checked ~ .demo-projeto__palco .demo-fluxo__pacote {
+  background-color: rgb(34 20 58);
+  color: #e9d5ff;
+  opacity: 1;
+  transition:
+    opacity 0.15s ease-out calc(var(--n, 0) * var(--tempo)),
+    left var(--viagem) ease-in-out calc(var(--n, 0) * var(--tempo)),
+    top var(--viagem) ease-in-out calc(var(--n, 0) * var(--tempo)),
+    transform var(--viagem) ease-in-out calc(var(--n, 0) * var(--tempo)),
+    background-color 0.3s ease-out calc(var(--n, 0) * var(--tempo) + var(--viagem)),
+    color 0.3s ease-out calc(var(--n, 0) * var(--tempo) + var(--viagem));
+}
+
+/* O pacote termina rente à ponta da seta (esquerda e topo são frações do fio). */
+.demo-projeto__estado:checked
+  ~ .demo-projeto__palco
+  .demo-fluxo__lig--h
+  .demo-fluxo__pacote {
+  left: calc(100% - 0.5rem);
+  transform: translate(-100%, -50%);
+}
+
+.demo-projeto__estado:checked
+  ~ .demo-projeto__palco
+  .demo-fluxo__lig--baixo
+  .demo-fluxo__pacote {
+  top: calc(100% - 1.5rem);
+}
+
+/* O nó que recebe a ligação "baixo" precisa servir de referência para ela. */
+.demo-fluxo__no--ancora {
+  position: relative;
+}
+
+.demo-fluxo__no--alto {
+  align-self: stretch;
+  align-content: center;
+}
+
+@media (max-width: 560px) {
+  .demo-projeto__blocos,
+  .demo-projeto__duas-colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-projeto {
+    padding: 0.75rem;
+  }
+
+  .demo-projeto__arquivo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-projeto__linha-grafico {
+    grid-template-columns: 4.6rem minmax(0, 1fr) 3.9rem;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+  }
+}
+
 .animacao-renomear-lote {
   position: relative;
   box-sizing: border-box;
@@ -1027,7 +2131,17 @@
   }
 
   .animacao-renomear-lote__animada,
-  .animacao-renomear-lote__retorno {
+  .animacao-renomear-lote__retorno,
+  .demo-projeto__passo,
+  .demo-projeto__some,
+  .demo-projeto__digita,
+  .demo-projeto__enchimento,
+  .demo-projeto__modelo,
+  .demo-projeto__rolagem,
+  .demo-fluxo__no,
+  .demo-fluxo__lig::before,
+  .demo-fluxo__lig::after,
+  .demo-fluxo__pacote {
     transition: none !important;
   }
 
@@ -1069,7 +2183,17 @@ html[data-animacoes='pausadas'] .animacao-gatinho-tchau__figura {
 }
 
 html[data-animacoes='pausadas'] .animacao-renomear-lote__animada,
-html[data-animacoes='pausadas'] .animacao-renomear-lote__retorno {
+html[data-animacoes='pausadas'] .animacao-renomear-lote__retorno,
+html[data-animacoes='pausadas'] .demo-projeto__passo,
+html[data-animacoes='pausadas'] .demo-projeto__some,
+html[data-animacoes='pausadas'] .demo-projeto__digita,
+html[data-animacoes='pausadas'] .demo-projeto__enchimento,
+html[data-animacoes='pausadas'] .demo-projeto__modelo,
+html[data-animacoes='pausadas'] .demo-projeto__rolagem,
+html[data-animacoes='pausadas'] .demo-fluxo__no,
+html[data-animacoes='pausadas'] .demo-fluxo__lig::before,
+html[data-animacoes='pausadas'] .demo-fluxo__lig::after,
+html[data-animacoes='pausadas'] .demo-fluxo__pacote {
   transition: none !important;
 }
 

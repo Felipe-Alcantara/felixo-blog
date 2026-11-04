@@ -8,6 +8,7 @@ import AcessosDoPost from '../components/AcessosDoPost.astro';
 import BotaoAssinatura from '../components/BotaoAssinatura.astro';
 import Comentarios from '../components/Comentarios.astro';
 import Etiqueta from '../components/Etiqueta.astro';
+import FluxogramaDoPost from '../components/FluxogramaDoPost.astro';
 import Icone from '../components/Icone.astro';
 import { formatarDataISO, formatarDataLonga, tempoDeLeitura } from '../utils/datas';
 import { buscarTraducao, versaoDoPost, type Post } from '../utils/posts';
@@ -129,6 +130,7 @@ const imagemCapa = capaOtimizada
     <div class="conteudo-post mt-10">
       <slot />
     </div>
+    <FluxogramaDoPost />
   </article>
 
   <BotaoAssinatura idioma={idioma} variante="chamada" class="mt-16" />
