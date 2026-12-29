@@ -3570,3 +3570,25 @@ Validado nele com as versões novas (execução 52446232449, Ubuntu, Node 24.24.
 sem erro e 99 testes passando. **Não verificado:** a abertura do editor com tela
 (`npm run dev` em `app/`) e a suíte no Windows com estas versões. Na primeira
 abertura, o Electron novo baixa o binário de novo (uns 140 MB).
+
+[2026-12-29] **Felixo Editor: imagem colada nunca mais repete o nome de outra.** O
+número vinha de um contador na tela do editor, que voltava a zero a cada abertura do
+app: colar num post com `imagem-01.webp` gravava outra `imagem-01.webp`, e o Publicar
+a copiava por cima da que já estava no ar.
+
+Agora quem escolhe o nome é o processo principal, na hora de gravar
+(`salvarImagemOtimizada`, em `app/src/principal/midia/otimizacao.ts`): o primeiro
+`imagem-NN.webp` que não existe nem no rascunho nem em `src/content/posts/<slug>/`. A
+gravação falha se o arquivo já existir e tenta o número seguinte, então duas colagens
+seguidas também não dividem o nome. Nenhuma imagem publicada muda de nome.
+
+O importador do Notion usa outro prefixo (`notion-NN`), que não colide com o do
+editor. A capa continua sempre `capa.jpg`: gerar de novo é para trocar mesmo.
+
+O que a mudança não alcança: um rascunho que já tinha uma imagem com nome repetido
+antes dela, e uma imagem publicada por outro computador que ainda não chegou a esta
+cópia do repositório na hora de colar.
+
+Testes novos em `app/testes/midia-otimizacao.teste.ts`: nome ocupado no rascunho e na
+pasta publicada, e duas colagens ao mesmo tempo. **Não verificado:** colar uma imagem
+no editor aberto.
