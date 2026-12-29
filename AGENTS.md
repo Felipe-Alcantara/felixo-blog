@@ -59,6 +59,7 @@ histórico de decisões.
 | Ordenação, filtro de rascunho, slug de tag    | `src/utils/posts.ts`                                                                               |
 | Domínio, sitemap, tema de realce de código    | `astro.config.mjs`                                                                                 |
 | Deploy                                        | `.github/workflows/deploy.yml`                                                                     |
+| Testes do Felixo Editor no CI                 | `.github/workflows/app.yml` (não publica nada)                                                     |
 | Comentários (giscus)                          | `src/components/Comentarios.astro`, `GISCUS` em `src/config/site.ts`                               |
 | Contagem de acessos (GoatCounter)             | `ContagemDeAcessos.astro`, `AcessosDoPost.astro`, `GOATCOUNTER` em `src/config/site.ts`            |
 | Acessos no rodapé (página e total do blog)    | `AcessosNoRodape.astro`                                                                            |

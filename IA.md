@@ -98,9 +98,10 @@
   22.23.4 ou mais (registro de 2026-12-29). `npm audit` do blog em 2026-12-29: 5
   avisos (2 altos, 3 moderados), todos na cadeia do `svgo` que o Astro traz, sem
   correção compatível publicada. O `app/` (Felixo Editor) tem `package.json`
-  próprio, fora do build do blog e do CI. Em 2026-12-29 sobram nele 4 avisos: o
-  `zod` 3 (alto) e o `vitest` 3 com `tinypool` e `@vitest/mocker` (2 críticos e 1
-  moderado, só de teste). Os quatro pedem versão maior (registro de 2026-12-29).
+  próprio, fora do build do blog, e desde 2026-12-29 um CI só dele (`app.yml`:
+  `npm ci`, `check` e testes, sem publicar nada). Sobram nele 4 avisos: o `zod` 3
+  (alto) e o `vitest` 3 com `tinypool` e `@vitest/mocker` (2 críticos e 1 moderado,
+  só de teste). Os quatro pedem versão maior (registro de 2026-12-29).
 - **Conteúdo** (atualizado em 2026-10-27): nenhum post pronto. O
   `ola-mundo.md` no ar foi um teste e ainda vai ser revisado, assim como o
   site. Rascunho e post futuro não entram no repositório, que é público (ver
@@ -3545,7 +3546,7 @@ Corrigidos, todos dentro da mesma versão maior:
 Saíram do `allowScripts` o `electron` e o `sharp`: nenhum dos dois tem script de
 instalação, e as linhas prendiam as versões antigas.
 
-Ficaram, porque pedem versão maior e nenhum CI testa o `app/`:
+Ficaram para uma mudança à parte, porque pedem versão maior:
 
 - `zod` 3 → 4 (alto, usado com o app aberto): uma lista enorme de `tags` inválidas
   no frontmatter pode esgotar a memória. O arquivo é do próprio dono, então o pior
@@ -3557,7 +3558,15 @@ Ficaram, porque pedem versão maior e nenhum CI testa o `app/`:
   suíte daqui não abre. A 4.1.12 já não usa o `tinypool`.
 
 Só o lock foi regravado (`npm install --package-lock-only`), e o `npm ci --dry-run`
-o aceita. **Não verificado:** a suíte, o `npm run check` do `app/` e a abertura do
-editor com as versões novas. Antes de juntar: `npm ci`, `npm run check`, `npm test`
-e `npm run dev` dentro de `app/`, sabendo que o Electron novo baixa o binário de
-novo (uns 140 MB).
+o aceita.
+
+Entrou junto o `.github/workflows/app.yml`, o primeiro CI do `app/`: `npm ci`,
+`npm run check` e `npm test` em pull request e em push na `main`, só quando `app/`
+ou o próprio workflow muda. Só lê o repositório e não toca no `deploy.yml`. Uma
+mudança só em `src/content.config.ts` não o dispara, embora
+`esquema-paridade.teste.ts` leia esse arquivo.
+
+Validado nele com as versões novas (execução 52446232449, Ubuntu, Node 24.24.0): tipos
+sem erro e 99 testes passando. **Não verificado:** a abertura do editor com tela
+(`npm run dev` em `app/`) e a suíte no Windows com estas versões. Na primeira
+abertura, o Electron novo baixa o binário de novo (uns 140 MB).
