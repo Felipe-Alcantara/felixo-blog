@@ -39,7 +39,7 @@ npm run dev      # http://localhost:4321
 | `npm run preview` | Serve o `dist/` já buildado                                |
 | `npm run format`  | Formata tudo com Prettier (menos `app/` e os posts)        |
 
-Requer Node 22.12 ou superior.
+Requer Node 22.23.4 ou superior (o Astro se recusa a iniciar em versão anterior).
 
 ## Escrevendo um post
 

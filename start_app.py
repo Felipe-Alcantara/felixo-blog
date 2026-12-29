@@ -275,7 +275,7 @@ def _rodar_streaming(comando: list[str], *, abrir_navegador: bool, cwd: Path = P
 def _menu_iniciar(console, questionary) -> None:
     if not comando_existe("npm"):
         console.print(
-            "[red]npm não encontrado. Instale o Node.js (>=22.12.0) e tente de novo.[/red]"
+            "[red]npm não encontrado. Instale o Node.js (>=22.23.4) e tente de novo.[/red]"
         )
         return
 
@@ -341,7 +341,7 @@ def _menu_iniciar(console, questionary) -> None:
 
 def _menu_instalar(console, questionary) -> None:
     if not comando_existe("npm"):
-        console.print("[red]npm não encontrado. Instale o Node.js (>=22.12.0) e tente de novo.[/red]")
+        console.print("[red]npm não encontrado. Instale o Node.js (>=22.23.4) e tente de novo.[/red]")
         return
 
     alvos = [("Blog", PROJECT_DIR)]
