@@ -20,22 +20,20 @@
     "gray-matter": "^4.0.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "sharp": "^0.35.3",
+    "sharp": "^0.35.6",
     "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.7.0",
-    "electron": "^43.4.0",
+    "electron": "^43.10.1",
     "electron-vite": "^4.0.1",
     "typescript": "^5.7.2",
-    "vite": "^7.3.6",
+    "vite": "^7.3.8",
     "vitest": "^3.2.5"
   },
   "allowScripts": {
-    "electron@43.4.0": true,
-    "sharp@0.35.3": true,
     "esbuild@0.25.12": true,
     "esbuild@0.28.2": true
   }
