@@ -98,8 +98,9 @@
   22.23.4 ou mais (registro de 2026-12-29). `npm audit` do blog em 2026-12-29: 5
   avisos (2 altos, 3 moderados), todos na cadeia do `svgo` que o Astro traz, sem
   correção compatível publicada. O `app/` (Felixo Editor) tem `package.json`
-  próprio e, em 2026-10-26, 10 vulnerabilidades (2 críticas, 7 altas, 1
-  moderada): ficam fora do build do blog e ainda sem atualização.
+  próprio, fora do build do blog e do CI. Em 2026-12-29 sobram nele 4 avisos: o
+  `zod` 3 (alto) e o `vitest` 3 com `tinypool` e `@vitest/mocker` (2 críticos e 1
+  moderado, só de teste). Os quatro pedem versão maior (registro de 2026-12-29).
 - **Conteúdo** (atualizado em 2026-10-27): nenhum post pronto. O
   `ola-mundo.md` no ar foi um teste e ainda vai ser revisado, assim como o
   site. Rascunho e post futuro não entram no repositório, que é público (ver
@@ -3527,3 +3528,36 @@ posts, em português e em inglês, muda também o script das demonstrações, em
 minificador embutiu uma constante (`1.4*1e3` virou `1400`) e trocou nomes de
 variáveis. O CSS e os scripts da abertura e da pergunta de idioma são os mesmos,
 byte a byte. A conferência em navegador não foi repetida.
+
+[2026-12-29] **Dependências do Felixo Editor: de 11 avisos no `npm audit` para 4,
+só com atualizações compatíveis.** Em 2026-10-26 eram 10; em 2026-12-29, antes
+desta mudança, o `app/` tinha 11 (3 críticos, 6 altos, 2 moderados).
+
+Corrigidos, todos dentro da mesma versão maior:
+
+- Usados com o app aberto: `electron` 43.4.0 → 43.10.1, `sharp` 0.35.3 → 0.35.6
+  (lê as imagens coladas e baixadas) e `js-yaml` 3.15.1 → 3.15.3 (lê o frontmatter,
+  pelo `gray-matter`).
+- Ferramentas: `vite` 7.3.6 → 7.3.8 (o aviso crítico; o servidor dele fica no ar
+  enquanto o app está aberto por `npm run dev`), `undici` 7.29.0 → 7.30.5 (só baixa
+  o binário do Electron), `source-map-js` 1.2.1 → 1.3.0 e `semver`.
+
+Saíram do `allowScripts` o `electron` e o `sharp`: nenhum dos dois tem script de
+instalação, e as linhas prendiam as versões antigas.
+
+Ficaram, porque pedem versão maior e nenhum CI testa o `app/`:
+
+- `zod` 3 → 4 (alto, usado com o app aberto): uma lista enorme de `tags` inválidas
+  no frontmatter pode esgotar a memória. O arquivo é do próprio dono, então o pior
+  caso esperado é o editor travar ao abrir um post malformado. O uso é um esquema só
+  (`app/src/principal/posts/esquema.ts`).
+- `vitest` 3 → 4, com `tinypool` (críticos) e `@vitest/mocker` (moderado): só rodam
+  no `npm test`. O do `tinypool` depende de outro código já ter adulterado o
+  `Object.prototype`; o do `@vitest/mocker`, de alguém alcançar um servidor que a
+  suíte daqui não abre. A 4.1.12 já não usa o `tinypool`.
+
+Só o lock foi regravado (`npm install --package-lock-only`), e o `npm ci --dry-run`
+o aceita. **Não verificado:** a suíte, o `npm run check` do `app/` e a abertura do
+editor com as versões novas. Antes de juntar: `npm ci`, `npm run check`, `npm test`
+e `npm run dev` dentro de `app/`, sabendo que o Electron novo baixa o binário de
+novo (uns 140 MB).
