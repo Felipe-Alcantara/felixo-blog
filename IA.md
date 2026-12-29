@@ -94,12 +94,12 @@
   `public/og-image.jpg` foi regerado com o título "Blog do Felixo".
 - **Gate**: `npm run check` (0 erros, mais `prettier --check .`, que deixa de
   fora `app/` e os posts) + `npm run build` (13 páginas) — verdes em
-  2026-10-27. `npm audit` do blog em 2026-10-26: **0 vulnerabilidades** (eram 12
-  em 2026-10-25). O `astro` está preso em `~7.3.8` de propósito: a 7.4 exige Node
-  22.23.4 e o `setup-node` do CI ainda entrega a 22.23.3 (registro de
-  2026-10-26). O `app/` (Felixo Editor) tem `package.json` próprio e, em
-  2026-10-26, 10 vulnerabilidades (2 críticas, 7 altas, 1 moderada): ficam fora do
-  build do blog e ainda sem atualização.
+  2026-10-27. O CI usa o Node 24 e o `astro` está em `^7.5.4`, que exige Node
+  22.23.4 ou mais (registro de 2026-12-29). `npm audit` do blog em 2026-12-29: 5
+  avisos (2 altos, 3 moderados), todos na cadeia do `svgo` que o Astro traz, sem
+  correção compatível publicada. O `app/` (Felixo Editor) tem `package.json`
+  próprio e, em 2026-10-26, 10 vulnerabilidades (2 críticas, 7 altas, 1
+  moderada): ficam fora do build do blog e ainda sem atualização.
 - **Conteúdo** (atualizado em 2026-10-27): nenhum post pronto. O
   `ola-mundo.md` no ar foi um teste e ainda vai ser revisado, assim como o
   site. Rascunho e post futuro não entram no repositório, que é público (ver
@@ -3497,3 +3497,33 @@ os papéis, "e se...?" e "logo abaixo"); o alt, em inglês, avisa disso. Versõe
 das duas imagens com o texto em inglês ficaram para depois, se o dono quiser.
 `npm run check` (0 erros) e `npm run build` (21 páginas) passam; no HTML gerado,
 `/en/posts/<post>/` está em inglês com `hreflang` e o aviso de revisão.
+
+[2026-12-29] **Node 24 no CI e Astro solto da 7.3.x.** Fecha o que ficou preso em
+2026-10-26: o `deploy.yml` passou de `node-version: 22` para `24` (LTS), a faixa
+do `astro` de `~7.3.8` para `^7.5.4`, e o piso do `engines`, do README e das
+mensagens do `start_app.py` de 22.12.0 para 22.23.4, que é o que o Astro exige ao
+iniciar. O Node 24 do runner (24.24.0) traz o npm 11.21.3, a mesma versão maior
+do npm local, então o lock gravado aqui passou no `npm ci` sem ser refeito do
+zero.
+
+O prendedor já custava segurança: em 2026-12-29 o `npm audit` da `main` tinha 8
+avisos, um deles crítico no `vite` 8.3.5. Com o Astro 7.5.4, o `vite` 8.4.6 e o
+`npm audit fix` (sem `--force`), sobram 5: `css-what`, `css-select` e `domutils`,
+e por causa deles `svgo` e `astro`. O `svgo` 4.1.0, o mais novo, ainda pede as
+versões afetadas; forçar as novas por `overrides` seria trocar a versão maior de
+três pacotes por baixo dele. São avisos de consumo de CPU e de pilha ao ler
+documentos hostis, e o `svgo` só roda no build. Some sozinho quando o `svgo`
+atualizar: basta repetir o `npm audit fix`.
+
+Validado no CI antes de juntar, com o workflow disparado na própria branch
+(`gh workflow run deploy.yml --ref <branch>`, execução 52444608675): `npm ci`,
+`npm run check` (0 erros) e `npm run build` (21 páginas) passaram. O job de
+publicação foi recusado, como esperado: o ambiente `github-pages` só aceita a
+`main`. Serve de ensaio para as próximas atualizações sem instalar nada aqui.
+
+O site gerado nessa execução foi comparado com o que estava no ar, arquivo por
+arquivo (39): 18 idênticos, e nas 21 páginas só muda a meta `generator`. Nos dois
+posts, em português e em inglês, muda também o script das demonstrações, em que o
+minificador embutiu uma constante (`1.4*1e3` virou `1400`) e trocou nomes de
+variáveis. O CSS e os scripts da abertura e da pergunta de idioma são os mesmos,
+byte a byte. A conferência em navegador não foi repetida.
