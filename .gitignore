@@ -45,3 +45,6 @@ app/rascunhos/
 remotion/renomear-em-lote/
 public/videos/renomear-em-lote.mp4
 public/videos/renomear-em-lote-poster.jpg
+
+# Cópia que o editor de texto deixa quando fecha de mau jeito.
+*.save
