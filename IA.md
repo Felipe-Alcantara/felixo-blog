@@ -3511,9 +3511,9 @@ avisos, um deles crítico no `vite` 8.3.5. Com o Astro 7.5.4, o `vite` 8.4.6 e o
 `npm audit fix` (sem `--force`), sobram 5: `css-what`, `css-select` e `domutils`,
 e por causa deles `svgo` e `astro`. O `svgo` 4.1.0, o mais novo, ainda pede as
 versões afetadas; forçar as novas por `overrides` seria trocar a versão maior de
-três pacotes por baixo dele. São avisos de consumo de CPU e de pilha ao ler
-documentos hostis, e o `svgo` só roda no build. Some sozinho quando o `svgo`
-atualizar: basta repetir o `npm audit fix`.
+três pacotes por baixo dele. São avisos de consumo de CPU e de pilha com entrada
+hostil, mais um de seletor CSS repassado sem escape, e o `svgo` só roda no build.
+Quando o `svgo` atualizar, basta repetir o `npm audit fix`.
 
 Validado no CI antes de juntar, com o workflow disparado na própria branch
 (`gh workflow run deploy.yml --ref <branch>`, execução 52444608675): `npm ci`,
