@@ -3592,3 +3592,14 @@ cópia do repositório na hora de colar.
 Testes novos em `app/testes/midia-otimizacao.teste.ts`: nome ocupado no rascunho e na
 pasta publicada, e duas colagens ao mesmo tempo. **Não verificado:** colar uma imagem
 no editor aberto.
+
+[2026-12-29] **`*.save` no `.gitignore` e correção de um registro de 2026-08-13.** A
+cópia `.md.save` de um post, levada por um commit automático do Fetch All, já tinha
+saído do repositório na limpeza de 2026-09-30, junto com os rascunhos. Faltava impedir
+que outra entrasse.
+
+Correção: um registro de 2026-08-13 deu como publicado um artigo que ainda era
+rascunho. Ele não foi publicado: em 2026-09-27 e hoje a URL dele responde 404, e o
+arquivo não está mais aqui. No ar há dois posts, o `ola-mundo` e o que conta o trabalho
+com várias IAs. O título do rascunho fica fora deste arquivo de propósito, pela regra
+de 2026-09-30.
