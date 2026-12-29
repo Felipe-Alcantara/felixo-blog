@@ -46,8 +46,6 @@ const estiloCampo: React.CSSProperties = {
   fontFamily: 'inherit',
 };
 
-let contadorDeImagem = 0;
-
 export function EditorDePost({ slugInicial, rascunhoInicial, aoVoltar }: Props): JSX.Element {
   const [estado, setEstado] = useState<EstadoDoFormulario>(
     rascunhoInicial
@@ -138,10 +136,8 @@ export function EditorDePost({ slugInicial, rascunhoInicial, aoVoltar }: Props):
     setErro(null);
     setEnviandoImagem(true);
     try {
-      contadorDeImagem += 1;
       const bytes = await arquivo.arrayBuffer();
-      const nomeBase = `imagem-${String(contadorDeImagem).padStart(2, '0')}`;
-      const caminhoRelativo = await window.felixoEditor.salvarImagemDoPost(slugFinal, nomeBase, bytes);
+      const caminhoRelativo = await window.felixoEditor.salvarImagemDoPost(slugFinal, bytes);
       inserirNoCorpoNaPosicaoDoCursor(`![](${caminhoRelativo})`);
     } catch (e) {
       setErro(mensagemDeErro(e));

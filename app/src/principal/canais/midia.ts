@@ -3,16 +3,16 @@ import { join } from 'node:path';
 import { CANAIS } from '../../ponte/contrato';
 import { salvarImagemOtimizada } from '../midia/otimizacao';
 import { gerarCapa } from '../midia/capa';
-import { pastaDeMidiaDoRascunho } from '../posts/caminhos';
+import { pastaDeMidiaDoPost, pastaDeMidiaDoRascunho } from '../posts/caminhos';
 
 export function registrarCanaisMidia(): void {
   ipcMain.handle(
     CANAIS.midiaSalvarImagem,
-    async (_evento, slug: string, nomeBase: string, bytes: ArrayBuffer): Promise<string> => {
+    async (_evento, slug: string, bytes: ArrayBuffer): Promise<string> => {
       const nomeArquivo = await salvarImagemOtimizada(
         Buffer.from(bytes),
         pastaDeMidiaDoRascunho(slug),
-        nomeBase,
+        pastaDeMidiaDoPost(slug),
       );
       return `./${slug}/${nomeArquivo}`;
     },
